@@ -63,7 +63,7 @@ Le build de production est également exécuté automatiquement par Vercel.
 
 1. Poussez le code sur GitHub.
 2. Créez un projet Vercel à partir du dépôt.
-3. Framework : `nextjs` ; commande d’installation : `npm install` ; commande de build : `npm run build`.
+3. Framework : `nextjs` ; commande d’installation : `npm ci` ; commande de build : `npm run build`.
 4. Ajoutez les deux variables Supabase publiques dans **Settings → Environment Variables** pour Production et Preview.
 5. Redéployez le projet.
 
