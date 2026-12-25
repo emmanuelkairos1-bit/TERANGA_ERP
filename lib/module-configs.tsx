@@ -67,7 +67,7 @@ export const productsConfig: CrudConfig = {
   initialItem: () => ({ ...blank(), sku: "", name: "", category: "Informatique", price: 0, cost: 0, quantity: 0, minStock: 5 }),
   transform: (item) => ({ ...item, price: numberValue(item.price), cost: numberValue(item.cost), quantity: numberValue(item.quantity), minStock: numberValue(item.minStock) }),
   validate: (item) => numberValue(item.price) < 0 || numberValue(item.cost) < 0 || numberValue(item.quantity) < 0 || numberValue(item.minStock) < 0 ? "Les montants et les quantités doivent être positifs." : null,
-  filter: { field: "category", label: "Filtrer par catégorie", options: ["Informatique", "Fournitures", "Énergie", "Logistique", "Agro", "Mobilier", "Services", "Autre"] },
+  filter: { field: "category", label: "Filtrer par catégorie", allLabel: "Toutes les catégories", options: ["Informatique", "Fournitures", "Énergie", "Logistique", "Agro", "Mobilier", "Services", "Autre"] },
   summary: (items) => [
     { label: "Références", value: formatNumber(items.length), tone: "bg-forest-500" },
     { label: "Unités en stock", value: formatNumber(items.reduce((sum, item) => sum + numberValue(item.quantity), 0)), tone: "bg-blue-500" },

@@ -45,6 +45,16 @@ const entityFields: Record<EntityName, { table: string; fields: FieldMap }> = {
 
 const entityNames = Object.keys(entityFields) as EntityName[];
 
+const emptyERPData = (): ERPData => ({
+  clients: [],
+  suppliers: [],
+  products: [],
+  employees: [],
+  invoices: [],
+  purchases: [],
+  expenses: [],
+});
+
 function fromRow<K extends EntityName>(key: K, row: DbRow): EntityItem<K> {
   const result: Record<string, unknown> = {
     id: String(row.id ?? ""),
@@ -162,6 +172,8 @@ export function ERPProvider({ children }: { children: ReactNode }) {
       try {
         await loadCloud(session.user);
       } catch (error) {
+        // Never present demonstration rows as if they were cloud data.
+        setData(emptyERPData());
         setUser(session.user);
         setMode("cloud");
         notify(`Connexion Supabase : ${errorMessage(error)}`, "error");
@@ -279,7 +291,11 @@ export function ERPProvider({ children }: { children: ReactNode }) {
   }, [mode, notify, user]);
 
   const resetDemo = useCallback(() => {
-    window.localStorage.removeItem(STORAGE_KEY);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Reset still works for the current session when storage is blocked.
+    }
     setData(freshDemoData());
     setMode(REQUIRE_AUTH ? "auth" : "demo");
     setUser(null);
@@ -316,9 +332,14 @@ export function ERPProvider({ children }: { children: ReactNode }) {
   }, [applySession, notify]);
 
   const signOut = useCallback(async () => {
-    if (supabase) await supabase.auth.signOut();
-    loadDemo();
-    notify("Vous êtes déconnecté.", "info");
+    try {
+      if (supabase) await supabase.auth.signOut();
+    } catch (error) {
+      notify(`Déconnexion Supabase : ${errorMessage(error)}`, "error");
+    } finally {
+      loadDemo();
+      notify("Vous êtes déconnecté.", "info");
+    }
   }, [loadDemo, notify]);
 
   const value = useMemo<ERPContextValue>(() => ({

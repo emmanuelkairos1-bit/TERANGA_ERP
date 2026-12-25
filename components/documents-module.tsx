@@ -122,11 +122,28 @@ export function DocumentsModule({ type }: { type: DocumentType }) {
       notify("Le numéro du document est obligatoire.", "error");
       return;
     }
-    const validLines = lines.filter((line) => line.description.trim() && Number(line.quantity) > 0 && Number(line.unitPrice) >= 0);
-    if (validLines.length === 0) {
-      notify("Ajoutez au moins une ligne avec une description, une quantité et un prix.", "error");
+    const invalidLine = lines.length === 0 || lines.some((line) => (
+      !String(line.description ?? "").trim()
+      || !Number.isFinite(Number(line.quantity))
+      || Number(line.quantity) <= 0
+      || !Number.isFinite(Number(line.unitPrice))
+      || Number(line.unitPrice) < 0
+    ));
+    if (invalidLine) {
+      notify("Vérifiez toutes les lignes : description, quantité positive et prix valide sont requis.", "error");
       return;
     }
+    const startDate = isInvoice ? form.issueDate : form.orderDate;
+    const endDate = isInvoice ? form.dueDate : form.expectedDate;
+    if (!startDate || !endDate || endDate < startDate) {
+      notify(isInvoice ? "La date d’échéance doit suivre la date de facturation." : "La date de livraison doit suivre la date de commande.", "error");
+      return;
+    }
+    if (isInvoice && (!Number.isFinite(taxRate) || taxRate < 0 || taxRate > 100)) {
+      notify("Le taux de TVA doit être compris entre 0 et 100 %.", "error");
+      return;
+    }
+    const validLines = lines;
     const payload = {
       ...form,
       ...(isInvoice ? { subtotal, tax: Math.round(tax), total: Math.round(total), taxRate } : { total: Math.round(subtotal) }),

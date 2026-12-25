@@ -100,7 +100,8 @@ function ExpenseDonut({ expenses }: { expenses: Array<{ category: string; amount
 }
 
 export default function DashboardPage() {
-  const { data } = useERP();
+  const { data, user } = useERP();
+  const firstName = user?.user_metadata?.full_name?.split(" ")[0] || "Emmanuel";
   const now = new Date();
   const currentMonth = now.toISOString().slice(0, 7);
   const previousDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -141,7 +142,7 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader
-        title={`Bonjour, Emmanuel 👋`}
+        title={`Bonjour, ${firstName} 👋`}
         description="Voici la situation de votre entreprise en un coup d’œil."
         actions={<><Link href="/rapports" className="btn-secondary"><CalendarDays className="h-4 w-4" />Rapport mensuel</Link><Link href="/ventes?new=1" className="btn-primary"><Plus className="h-4 w-4" />Nouvelle facture</Link></>}
       />

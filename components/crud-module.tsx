@@ -33,7 +33,7 @@ export interface CrudConfig {
   initialItem: (data: any) => Record<string, any>;
   transform?: (item: Record<string, any>) => Record<string, any>;
   validate?: (item: Record<string, any>) => string | null;
-  filter?: { field: string; label: string; options: string[] };
+  filter?: { field: string; label: string; options: string[]; allLabel?: string };
   summary?: (items: any[]) => Array<{ label: string; value: string; tone?: string }>;
   exportRows?: (items: any[]) => Array<Record<string, string | number>>;
 }
@@ -158,7 +158,7 @@ export function CrudModule({ config }: { config: CrudConfig }) {
         <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <SearchInput value={query} onChange={(event) => setQuery(event.target.value)} placeholder={config.searchPlaceholder} className="w-full sm:max-w-sm" />
           <div className="flex items-center gap-2">
-            {config.filter ? <SelectInput value={filter} onChange={(event) => setFilter(event.target.value)} className="w-full sm:w-44" aria-label={config.filter.label}><option value="">Tous les statuts</option>{config.filter.options.map((option) => <option key={option} value={option}>{option}</option>)}</SelectInput> : null}
+            {config.filter ? <SelectInput value={filter} onChange={(event) => setFilter(event.target.value)} className="w-full sm:w-44" aria-label={config.filter.label}><option value="">{config.filter.allLabel ?? "Tous les statuts"}</option>{config.filter.options.map((option) => <option key={option} value={option}>{option}</option>)}</SelectInput> : null}
             <span className="whitespace-nowrap text-xs text-slate-400">{filtered.length} résultat{filtered.length > 1 ? "s" : ""}</span>
           </div>
         </div>

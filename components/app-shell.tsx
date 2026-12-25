@@ -128,6 +128,7 @@ function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => void })
 function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => void }) {
   const pathname = usePathname();
   const { mode, user, signOut } = useERP();
+  const displayName = user?.user_metadata?.full_name || "Emmanuel Kairos";
   return (
     <>
       {mobileOpen ? <button className="fixed inset-0 z-40 bg-forest-950/40 backdrop-blur-sm lg:hidden" onClick={onClose} aria-label="Fermer le menu" /> : null}
@@ -168,8 +169,8 @@ function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => 
             <div className="min-w-0 flex-1"><p className="text-[11px] font-semibold text-white/80">{mode === "cloud" ? "Espace synchronisé" : "Mode démonstration"}</p><p className="mt-0.5 truncate text-[10px] text-white/35">{mode === "cloud" ? user?.email : "Données locales"}</p></div>
           </div>
           <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-            <Avatar name={user?.user_metadata?.full_name || "Emmanuel Kairos"} className="bg-sand-400 text-forest-950" />
-            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-white/80">{user?.user_metadata?.full_name || "Emmanuel Kairos"}</p><p className="mt-0.5 truncate text-[10px] text-white/35">Administrateur</p></div>
+            <Avatar name={displayName} className="bg-sand-400 text-forest-950" />
+            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-white/80">{displayName}</p><p className="mt-0.5 truncate text-[10px] text-white/35">Administrateur</p></div>
             <button onClick={() => void signOut()} className="rounded-lg p-2 text-white/35 transition hover:bg-white/10 hover:text-white" title="Se déconnecter" aria-label="Se déconnecter"><LogOut className="h-4 w-4" /></button>
           </div>
         </div>
@@ -181,7 +182,7 @@ function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { mode, loading, data } = useERP();
+  const { mode, loading, data, user } = useERP();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -223,6 +224,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const lowStock = data.products.filter((product) => product.quantity <= product.minStock);
   const overdue = data.invoices.filter((invoice) => invoice.status === "en retard");
   const title = pageTitles[pathname] ?? "Teranga ERP";
+  const displayName = user?.user_metadata?.full_name || "Emmanuel Kairos";
 
   return (
     <div className="min-h-screen bg-[#f6f8f7]">
@@ -253,8 +255,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             ) : null}
           </div>
           <div className="relative hidden sm:block">
-            <button onClick={() => setUserOpen((value) => !value)} className="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-slate-100"><Avatar name="Emmanuel Kairos" /><ChevronDown className="h-4 w-4 text-slate-400" /></button>
-            {userOpen ? <div className="absolute right-0 top-12 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-modal animate-slide-up"><div className="border-b border-slate-100 px-3 py-2"><p className="text-xs font-semibold text-slate-700">Emmanuel Kairos</p><p className="mt-1 truncate text-[11px] text-slate-400">{mode === "cloud" ? "Compte Supabase connecté" : "Espace de démonstration"}</p></div><Link href="/parametres" className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-slate-600 hover:bg-slate-100"><Settings className="h-4 w-4" />Paramètres du compte</Link><Link href="/login" className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-slate-600 hover:bg-slate-100"><CircleHelp className="h-4 w-4" />Connexion / Inscription</Link></div> : null}
+            <button onClick={() => setUserOpen((value) => !value)} className="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-slate-100"><Avatar name={displayName} /><ChevronDown className="h-4 w-4 text-slate-400" /></button>
+            {userOpen ? <div className="absolute right-0 top-12 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-modal animate-slide-up"><div className="border-b border-slate-100 px-3 py-2"><p className="text-xs font-semibold text-slate-700">{displayName}</p><p className="mt-1 truncate text-[11px] text-slate-400">{mode === "cloud" ? "Compte Supabase connecté" : "Espace de démonstration"}</p></div><Link href="/parametres" className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-slate-600 hover:bg-slate-100"><Settings className="h-4 w-4" />Paramètres du compte</Link><Link href="/login" className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-slate-600 hover:bg-slate-100"><CircleHelp className="h-4 w-4" />Connexion / Inscription</Link></div> : null}
           </div>
         </header>
         {mode === "demo" ? (
