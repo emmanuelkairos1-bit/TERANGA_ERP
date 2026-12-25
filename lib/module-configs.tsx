@@ -30,7 +30,7 @@ function contactConfig(key: "clients" | "suppliers", title: string, singular: st
     ],
     initialItem: blank,
     summary: (items) => [
-      { label: `Total ${key}`, value: formatNumber(items.length), tone: "bg-forest-500" },
+      { label: key === "clients" ? "Total clients" : "Total fournisseurs", value: formatNumber(items.length), tone: "bg-forest-500" },
       { label: "Sociétés", value: formatNumber(items.filter((item) => item.company).length), tone: "bg-blue-500" },
       { label: "Avec contact", value: formatNumber(items.filter((item) => item.contact).length), tone: "bg-amber-500" },
     ],

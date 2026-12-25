@@ -16,7 +16,7 @@ export const demoData: ERPData = {
   suppliers: [
     { id: "supplier-1", name: "Société Africaine de distribution", contact: "Pape Gaye", email: "pape@sadDistribution.sn", phone: "+221 33 821 10 20", company: "SAD Distribution", address: "Route de Rufisque, Dakar", createdAt },
     { id: "supplier-2", name: "BâtiPro Sénégal", contact: "Aminata Diop", email: "contact@batiPro.sn", phone: "+221 33 839 44 55", company: "BâtiPro Sénégal", address: "Diamniadio", createdAt },
-    { id: "supplier-3", name: "Énergie & Services", contact: "Ibrahima Niang", email: "service@energie-services.sn", phone: "+221 77 111 22 33", company: "Énergie & Services", address: "pikine, Dakar", createdAt },
+    { id: "supplier-3", name: "Énergie & Services", contact: "Ibrahima Niang", email: "service@energie-services.sn", phone: "+221 77 111 22 33", company: "Énergie & Services", address: "Pikine, Dakar", createdAt },
     { id: "supplier-4", name: "AfriLog Transport", contact: "Sidy Kamara", email: "ops@afrilog.sn", phone: "+221 78 333 44 55", company: "AfriLog Transport", address: "Thiès", createdAt },
     { id: "supplier-5", name: "Bureau Plus", contact: "Ndeye Mbaye", email: "ndeye@bureauplus.sn", phone: "+221 33 822 66 77", company: "Bureau Plus", address: "Plateau, Dakar", createdAt },
     { id: "supplier-6", name: "Agro Fourniture", contact: "Mamadou Sylla", email: "mamadou@agro-fourniture.sn", phone: "+221 76 555 44 33", company: "Agro Fourniture", address: "Kaolack", createdAt },
